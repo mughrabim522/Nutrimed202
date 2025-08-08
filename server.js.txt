@@ -1,0 +1,25 @@
+// server.js
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// اختبار السيرفر
+app.get("/", (req, res) => {
+  res.send("🚀 Nutrimed Server is running!");
+});
+
+// مثال: استقبال طلب من التطبيق
+app.post("/send-data", (req, res) => {
+  const { name, email } = req.body;
+  console.log("📩 Data received:", name, email);
+  res.json({ success: true, message: "Data received successfully" });
+});
+
+// تشغيل السيرفر على Render
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});
